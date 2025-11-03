@@ -72,15 +72,11 @@ O teste foi realizado em dispositivo **Android 13**, com **Switch Access ativado
 
 ### Clonando o repositório
 ```bash
-git clone https://github.com/SEU_USUARIO/UXAcessivel.git
+git clone https://github.com/MamiSG/UXAcessivel.git
 cd UXAcessivel
 Instalando dependências
-bash
-Copiar código
 flutter pub get
 Executando o app
-bash
-Copiar código
 flutter run
 Executar no celular Android
 Ative o Modo Desenvolvedor e Depuração USB no celular;
@@ -89,11 +85,10 @@ Conecte via cabo USB e autorize o dispositivo;
 
 Rode:
 
-bash
-Copiar código
 flutter devices
 flutter run -d <ID_DO_SEU_DISPOSITIVO>
 Teste com tecnologias assistivas
+
 Android
 Vá em Configurações → Acessibilidade → Switch Access
 
@@ -116,8 +111,6 @@ Diretriz	Nível	Implementação
 2.5.3 Label in Name	A	Etiquetas semânticas compatíveis com leitores de tela
 
 Estrutura do projeto
-bash
-Copiar código
 lib/
  ├── main.dart                  # Arquivo principal
  ├── models/                    # Classes de dados
@@ -125,7 +118,6 @@ lib/
  ├── screens/                   # Telas do app
  ├── utils/                     # Funções auxiliares
  └── assets/                    # Ícones, fontes, imagens
-
 Licença
 Este projeto é de uso acadêmico, criado como parte do Trabalho de Conclusão de Curso (TCC) de Liz Brito, sob o título:
 
@@ -146,10 +138,7 @@ GIL, Antônio Carlos. Métodos e técnicas de pesquisa social. São Paulo: Atlas
 
 PRODANOV, Cleber; FREITAS, Ernani. Metodologia do trabalho científico. Feevale, 2013.
 
-Contato 71991653918
+Contato
 Desenvolvido por: Liz Brito
 E-mail: sgmami37@gmail.com
 GitHub: https://github.com/MamiSG
-
-“A acessibilidade não é um recurso extra — é um direito de acesso igualitário à tecnologia.”
-— Liz Brito, 2025
