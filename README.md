@@ -72,7 +72,7 @@ O teste foi realizado em dispositivo **Android 13**, com **Switch Access ativado
 
 ### Clonando o repositório
 ```bash
-git clone https://github.com/SEU_USUARIO/UXAcessivel.git
+git clone https://github.com/MamiSG/UXAcessivel.git
 cd UXAcessivel
 Instalando dependências
 bash
