@@ -71,30 +71,25 @@ O teste foi realizado em dispositivo **Android 13**, com **Switch Access ativado
 - Dispositivo Android físico ou emulador  
 
 ### Clonando o repositório
-```bash
 git clone https://github.com/MamiSG/UXAcessivel.git
 cd UXAcessivel
+
 Instalando dependências
-bash
-Copiar código
 flutter pub get
+
 Executando o app
-bash
-Copiar código
 flutter run
+
 Executar no celular Android
 Ative o Modo Desenvolvedor e Depuração USB no celular;
 
 Conecte via cabo USB e autorize o dispositivo;
 
 Rode:
-
-bash
-Copiar código
 flutter devices
 flutter run -d <ID_DO_SEU_DISPOSITIVO>
+
 Teste com tecnologias assistivas
-Android
 Vá em Configurações → Acessibilidade → Switch Access
 
 Ative o recurso e configure um botão de seleção (volume ou externo)
@@ -116,8 +111,6 @@ Diretriz	Nível	Implementação
 2.5.3 Label in Name	A	Etiquetas semânticas compatíveis com leitores de tela
 
 Estrutura do projeto
-bash
-Copiar código
 lib/
  ├── main.dart                  # Arquivo principal
  ├── models/                    # Classes de dados
