@@ -74,71 +74,93 @@ O teste foi realizado em dispositivo **Android 13**, com **Switch Access ativado
 ```bash
 git clone https://github.com/MamiSG/UXAcessivel.git
 cd UXAcessivel
-Instalando dependências
+```
+
+### Instalando dependências
+```bash
 flutter pub get
-Executando o app
+```
+
+### Executando o app
+```bash
 flutter run
-Executar no celular Android
-Ative o Modo Desenvolvedor e Depuração USB no celular;
+```
 
-Conecte via cabo USB e autorize o dispositivo;
+### Executar no celular Android
+1. Ative o **Modo Desenvolvedor** e a **Depuração USB** no celular.
+2. Conecte via cabo USB e autorize o dispositivo.
+3. Rode:
 
-Rode:
-
+```bash
 flutter devices
 flutter run -d <ID_DO_SEU_DISPOSITIVO>
-Teste com tecnologias assistivas
+```
 
-Android
-Vá em Configurações → Acessibilidade → Switch Access
+---
 
-Ative o recurso e configure um botão de seleção (volume ou externo)
+## Teste com tecnologias assistivas
 
-Execute o UXAcessível e observe o foco de varredura automática
+### Android
+1. Vá em **Configurações → Acessibilidade → Switch Access**.
+2. Ative o recurso e configure um botão de seleção (volume ou externo).
+3. Execute o UXAcessível e observe o foco de varredura automática.
 
-iOS
-Vá em Ajustes → Acessibilidade → Controle por Voz (Voice Control)
+### iOS
+1. Vá em **Ajustes → Acessibilidade → Controle por Voz (Voice Control)**.
+2. Use comandos de voz como “tocar botão Marcar” ou “rolar para baixo”.
 
-Use comandos de voz como “tocar botão Marcar” ou “rolar para baixo”
+---
 
-Diretrizes de acessibilidade aplicadas (WCAG 2.1)
-Diretriz	Nível	Implementação
-2.1.1 Keyboard	A	Navegação por foco e varredura automática
-2.4.7 Focus Visible	AA	Foco com borda amarela e realce
-2.5.5 Target Size	AAA	Botões ≥72dp
-1.4.3 Contrast	AA	Alto contraste 7:1
-2.2.2 Pause/Stop	A	Botão de pausa da varredura
-2.5.3 Label in Name	A	Etiquetas semânticas compatíveis com leitores de tela
+## Diretrizes de acessibilidade aplicadas (WCAG 2.1)
 
-Estrutura do projeto
+| Diretriz | Nível | Implementação |
+|----------|-------|---------------|
+| 2.1.1 Keyboard | A | Navegação por foco e varredura automática |
+| 2.2.2 Pause, Stop, Hide | A | Botão de pausa da varredura |
+| 2.5.3 Label in Name | A | Etiquetas semânticas compatíveis com leitores de tela |
+| 1.4.3 Contrast | AA | Alto contraste 7:1 |
+| 2.4.7 Focus Visible | AA | Foco com borda amarela e realce |
+| 2.5.5 Target Size | AAA | Botões ≥ 72dp |
+
+---
+
+## Estrutura do projeto
+
+```
 lib/
- ├── main.dart                  # Arquivo principal
- ├── models/                    # Classes de dados
- ├── components/                # Widgets reutilizáveis
- ├── screens/                   # Telas do app
- ├── utils/                     # Funções auxiliares
- └── assets/                    # Ícones, fontes, imagens
-Licença
+ └── main.dart        # Código do app (telas, modos de interface e coleta de métricas)
+android/ ios/ web/    # Configurações de cada plataforma geradas pelo Flutter
+linux/ macos/ windows/
+test/                 # Testes
+pubspec.yaml          # Dependências do projeto
+```
+
+---
+
+## Licença
+
 Este projeto é de uso acadêmico, criado como parte do Trabalho de Conclusão de Curso (TCC) de Liz Brito, sob o título:
 
-"Otimização da experiência de usuário mobile para pessoas com deficiência motora: um estudo de interfaces adaptadas a dispositivos assistivos."
+> *"Otimização da experiência de usuário mobile para pessoas com deficiência motora: um estudo de interfaces adaptadas a dispositivos assistivos."*
 
-© 2025 – Liz Brito.
-Todos os direitos reservados.
+© 2025 – Liz Brito. Todos os direitos reservados.
 Uso livre para fins educacionais e de pesquisa, mediante citação da autora.
 
-Referências
-W3C – World Wide Web Consortium. Web Content Accessibility Guidelines (WCAG) 2.1. 2018.
+---
 
-NIELSEN, Jakob. Usability Engineering. Morgan Kaufmann, 1993.
+## Referências
 
-ISO 9241-11. Ergonomics of Human-System Interaction – Part 11: Usability. Geneva: ISO, 2018.
+- W3C – World Wide Web Consortium. *Web Content Accessibility Guidelines (WCAG) 2.1*. 2018.
+- NIELSEN, Jakob. *Usability Engineering*. Morgan Kaufmann, 1993.
+- ISO 9241-11. *Ergonomics of Human-System Interaction – Part 11: Usability*. Geneva: ISO, 2018.
+- GIL, Antônio Carlos. *Métodos e técnicas de pesquisa social*. São Paulo: Atlas, 2019.
+- PRODANOV, Cleber; FREITAS, Ernani. *Metodologia do trabalho científico*. Feevale, 2013.
 
-GIL, Antônio Carlos. Métodos e técnicas de pesquisa social. São Paulo: Atlas, 2019.
+---
 
-PRODANOV, Cleber; FREITAS, Ernani. Metodologia do trabalho científico. Feevale, 2013.
+## Contato
 
-Contato
-Desenvolvido por: Liz Brito
-E-mail: sgmami37@gmail.com
-GitHub: https://github.com/MamiSG
+- **Desenvolvido por:** Liz Brito
+- **E-mail:** sgmami37@gmail.com
+- **GitHub:** https://github.com/MamiSG
+- **Portfólio:** https://mamisg.github.io/portfolio/UXAcessivel/index.html
