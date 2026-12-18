@@ -7,6 +7,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -16,6 +17,9 @@ import 'package:intl/date_symbol_data_local.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Na web, o Flutter só cria a árvore de acessibilidade depois de um clique em
+  // "Enable accessibility". Aqui ela é ligada desde o início, para leitores de tela.
+  if (kIsWeb) SemanticsBinding.instance.ensureSemantics();
   await initializeDateFormatting('pt_BR', null);
   Intl.defaultLocale = 'pt_BR';
   runApp(UXAcessivelApp());
@@ -613,12 +617,26 @@ class _TaskScreenState extends State<TaskScreen> {
           padding: EdgeInsets.all(12),
           child: Focus(
             focusNode: node,
+            // Enter, Espaço e Select marcam a tarefa focada (teclado e acionadores físicos)
+            onKeyEvent: (_, event) {
+              if (event is KeyDownEvent &&
+                  (event.logicalKey == LogicalKeyboardKey.enter ||
+                      event.logicalKey == LogicalKeyboardKey.numpadEnter ||
+                      event.logicalKey == LogicalKeyboardKey.space ||
+                      event.logicalKey == LogicalKeyboardKey.select)) {
+                _toggleTask(idx);
+                return KeyEventResult.handled;
+              }
+              return KeyEventResult.ignored;
+            },
             child: Builder(builder: (ctx) {
               final hasFocus = Focus.of(ctx).hasFocus || (widget.settings.scanMode && _scanActive && scanIndex == idx);
               return SizedBox(
                 height: 72,
                 width: double.infinity,
-                child: ElevatedButton(
+                // O foco fica no Focus acima (borda amarela); o botão não vira uma segunda parada do Tab
+                child: ExcludeFocus(
+                  child: ElevatedButton(
                   onPressed: () => _toggleTask(idx),
                   style: ElevatedButton.styleFrom(
                     minimumSize: Size(double.infinity, 72),
@@ -632,6 +650,7 @@ class _TaskScreenState extends State<TaskScreen> {
                     SizedBox(width: 16),
                     Expanded(child: Text(tasks[idx], style: TextStyle(fontSize: 20 * fontScale, fontWeight: FontWeight.bold))),
                   ]),
+                ),
                 ),
               );
             }),
