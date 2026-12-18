@@ -643,6 +643,8 @@ class _TaskScreenState extends State<TaskScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     elevation: hasFocus ? 8 : 2,
                     backgroundColor: completed[idx] ? Colors.green : null,
+                    // Texto preto sobre o verde mantém contraste acima de 7:1 (WCAG 1.4.6)
+                    foregroundColor: completed[idx] ? Colors.black : null,
                     side: hasFocus ? BorderSide(color: Colors.amber, width: 4) : null,
                   ),
                   child: Row(children: [
