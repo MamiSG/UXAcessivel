@@ -37,7 +37,7 @@ O aplicativo foi projetado e implementado conforme as diretrizes da **WCAG 2.1 (
 
 ## Metodologia
 
-A pesquisa segue uma abordagem **aplicada e experimental**, baseada em um **estudo de caso único** com um participante com **tetraplegia (Neto Trindade)**.  
+A pesquisa segue uma abordagem **aplicada e experimental**, baseada em um **estudo de caso único** com um participante com **tetraplegia**.  
 O experimento avaliou o impacto das adaptações de acessibilidade sobre:
 
 | Critério | Indicador |
