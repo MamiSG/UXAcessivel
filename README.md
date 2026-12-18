@@ -74,6 +74,19 @@ A versão acessível reduziu em **45%** o tempo das tarefas e em **94%** os erro
 
 ---
 
+## Versão web (demonstração)
+
+O app também pode ser testado direto no navegador: https://mamisg.github.io/UXAcessivel/
+
+Nela, os dois modos de interface, a varredura automática, o alto contraste e o ajuste de texto funcionam normalmente. Já a **leitura em voz** e a **vibração** são limitadas, por causa do próprio navegador:
+
+- **Vibração:** depende da Vibration API, que funciona basicamente em navegadores Android, como Chrome e Samsung Internet. O Safari e todos os navegadores do iPhone e do iPad não oferecem esse recurso, e computadores normalmente não têm motor de vibração.
+- **Leitura em voz:** usa as vozes instaladas no sistema operacional, que variam de aparelho para aparelho (pode não haver voz em português). Além disso, os navegadores só liberam o som depois que a pessoa interage com a página.
+
+Para a experiência completa, como no teste do TCC, use o app no Android.
+
+---
+
 ## Instalação e execução
 
 ### Pré-requisitos

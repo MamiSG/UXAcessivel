@@ -5,6 +5,7 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -339,6 +340,28 @@ class _HomePageState extends State<HomePage> {
                       'Teste experimental: marque 3 tarefas como concluídas.\nCompare a interface convencional com a acessível.',
                       style: TextStyle(fontSize: 16 * fontScale),
                     ),
+                    if (kIsWeb) ...[
+                      SizedBox(height: 12),
+                      Semantics(
+                        container: true,
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.amber.shade100,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.amber.shade700, width: 2),
+                          ),
+                          child: Text(
+                            'Você está na versão web. A leitura em voz e a vibração podem não funcionar aqui. '
+                            'A vibração depende de um recurso que o Safari e os navegadores do iPhone não oferecem, '
+                            'e computadores não têm motor de vibração. A voz usa as vozes instaladas no seu sistema, '
+                            'que mudam de aparelho para aparelho, e o navegador só libera o som depois que você toca na página. '
+                            'Para a experiência completa, use o app no Android.',
+                            style: TextStyle(fontSize: 14 * fontScale, color: Colors.black87),
+                          ),
+                        ),
+                      ),
+                    ],
                     SizedBox(height: 12),
                     ElevatedButton(onPressed: () => _startTest('convencional'), child: Text('Iniciar - Interface Convencional', style: TextStyle(fontSize: 16 * fontScale))),
                     SizedBox(height: 8),
