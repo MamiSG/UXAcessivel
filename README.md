@@ -46,7 +46,18 @@ O experimento avaliou o impacto das adaptações de acessibilidade sobre:
 | Eficácia | Número de erros de toque |
 | Satisfação | Avaliação subjetiva (escala Likert 1–5) |
 
-O teste foi realizado em dispositivo **Android 13**, com **Switch Access ativado**, simulando o contexto real de uso por pessoas com deficiência motora severa.
+O participante usou o **QuadStick**, um controle adaptado operado por sopro, sucção e movimentos da cabeça, ligado a um computador com um **emulador Android**. Foram **10 rodadas em cada versão** (convencional e acessível), com a tarefa de marcar três itens de uma lista. O próprio app registrou tempo, erros de toque e satisfação.
+
+### Resultados
+
+| Versão | Tempo médio | Erros de toque (média) |
+|--------|-------------|------------------------|
+| Convencional | 6,6 s | 5,2 |
+| Acessível | 3,6 s | 0,3 |
+
+A versão acessível reduziu em **45%** o tempo das tarefas e em **94%** os erros de toque, e recebeu nota máxima de satisfação (5 de 5).
+
+📄 Estudo de caso completo, com prints: https://mamisg.github.io/portfolio/UXAcessivel/index.html
 
 ---
 
